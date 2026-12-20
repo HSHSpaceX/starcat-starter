@@ -189,7 +189,7 @@
 
   function catInteract(kind) {
     lastActivity = Date.now();
-    if (kind === 'dbl') { wake(); say('小鱼干! 🐟 打滚谢恩!', 2600); hearts(3); postAction('roll'); }
+    if (kind === 'dbl') { wake(); say('小鱼干! 🐟 谢谢你喵~', 2600); hearts(3); postAction('wave'); }
     else { wake(); say(MEOWS[Math.floor(Math.random() * MEOWS.length)]); hearts(1); }
   }
   function hearts(n) {
