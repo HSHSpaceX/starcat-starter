@@ -54,7 +54,14 @@ var MODELS = [
 ];
 ```
 
-`model` 是相对 `vendor/l2dwidget/model/` 的路径。任何 **Cubism 2** 模型（`.moc` + `.model3.json` 引用的 pose/texture/motion 结构）放进 `model/你的目录/` 后加一行即可。改名字/介绍语在 `cat.js` 顶部 `NAME` / `INTRO`。
+`model` 是相对 `vendor/l2dwidget/model/` 的路径。任何 **Cubism 2** 模型（`.moc` + `.model3.json` 引用的 pose/texture/motion 结构）放进 `model/你的目录/` 后加一行即可。给猫改名/改介绍语——打开 `js/cat.js`，改第 18-19 行：
+
+```js
+var NAME = 'Star cat';                        // 猫的名字
+var INTRO = '一只幻想居住在SpaceX的喵';        // 介绍语（悬停/无障碍标签用）
+```
+
+按钮上显示的黑猫/白猫字样在更上面的 `MODELS` 数组的 `name` 字段，一并可改。
 
 **消息通知**——cat.js 预留了钩子位（搜「消息通知钩子」），轮询你自己的未读数接口，有未读时在猫上方弹气泡即可。
 
