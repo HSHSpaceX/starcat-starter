@@ -86,9 +86,36 @@ var INTRO = '一只幻想居住在SpaceX的喵';        // 介绍语（悬停/�
 
 ## 模型出处与许可
 
-- **L2Dwidget**（widget 运行时）：xiazeyu 的 live2d-widget 项目 3.1.4 版（MIT），本仓库已内置，无需另行下载。
-- **hijiki / tororo 模型**：来自 [xiazeyu/live2d-widget-models](https://github.com/xiazeyu/live2d-widget-models) 等公开 Live2D 示例模型集，模型版权归各自创作者所有。个人博客、学习用途一般没问题；**商用请先向模型作者/上游确认授权**，或在接入前换成已获授权的模型（Live2D 官网提供的示例模型集里有可自由使用的 demo 模型）。
-- 本仓库其余代码（cat.js、runner、README）：MIT。
+本仓库分三部分，许可各不相同，使用前请分别留意。
+
+### 1. 代码部分（MIT）
+
+`js/cat.js`、`vendor/l2dwidget/runner.html`、`index.html`、README 等本仓库自行编写的代码采用 **MIT** 许可，可自由使用、修改、再分发。
+
+### 2. L2Dwidget 运行时（MIT）
+
+`vendor/l2dwidget/lib/` 下的 L2Dwidget 3.1.4 来自 xiazeyu 的 [live2d-widget](https://github.com/xiazeyu/live2d-widget) 项目，**MIT** 许可，已内置无需另行下载。
+
+### 3. hijiki / tororo 模型（⚠️ GPL-2.0，请谨慎再分发）
+
+两只猫模型来自社区合集 [xiazeyu/live2d-widget-models](https://github.com/xiazeyu/live2d-widget-models)，以 npm 包形式分发：
+
+- `live2d-widget-model-hijiki`（黑猫）
+- `live2d-widget-model-tororo`（白猫）
+
+> 二者其实是**同一基础模型的两种配色**（部件结构完全一致，仅毛色与瞳色不同）。
+
+**关键点：这两个 npm 包声明的许可证是 GPL-2.0**（`author` 字段为空，合集仓库未逐个标注原始画师）。这意味着：
+
+- 模型本身的版权归各原始创作者所有，合集方只是打包分发；
+- GPL-2.0 具有传染性——**当你再分发模型文件时**（比如把本仓库公开、或随你的项目一起发布），需遵循 GPL-2.0：保留原有许可声明、随附许可文本、且不得对模型附加额外限制；
+- 这与本仓库代码的 MIT 许可**冲突并存**：代码可按 MIT 用，但 `vendor/l2dwidget/model/` 里的模型文件受 GPL-2.0 约束。
+
+**实践建议：**
+
+- 个人博客展示、学习用途：一般无实际风险，正常使用即可；
+- **公开仓库再分发 / 商用**：GPL-2.0 的合规成本较高。若想彻底规避，建议把模型换成 [Live2D 官网](https://www.live2d.com/) 提供的、明确标注可自由使用的官方示例模型（如 Hiyori Proximity 等免费样板），或自行委托画师定制；
+- 无论哪种用途，都建议在作品里保留模型来源署名。
 
 ## 常见问题
 
