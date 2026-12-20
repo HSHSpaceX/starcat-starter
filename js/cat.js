@@ -151,25 +151,17 @@
     say(LINK_LINES[linkCategory(a)](text), 2600);
   });
 
-  /* —— 动作舞台效果：睡觉（蜷缩成团 + 变暗 + zzZ）、双击打滚（倒地翻滚，不再是整画面360°旋转）—— */
+  /* —— 舞台效果：睡觉仅变暗 + zzZ（蜷缩动作由 runner 内模型参数驱动，不再压缩画面）—— */
   var fxStyle = document.createElement('style');
-  fxStyle.textContent = '#catWrap.cat-sleep{filter:saturate(.55) brightness(.88);transition:filter 1.2s;}' +
-    '#catFrame{transform-origin:50% 92%;transition:transform .9s ease;}' +
-    '#catWrap.cat-sleep #catFrame{transform:translate(16px,36px) scale(.78,.52) rotate(-10deg);transition:transform 1.1s cubic-bezier(.34,1.25,.64,1);}' +
-    '#catWrap.cat-rolling #catFrame{animation:catRoll 2s ease-in-out;}' +
-    '@keyframes catRoll{' +
-    '0%{transform:translate(0,0) rotate(0deg);}' +
-    '9%{transform:translate(2px,-10px) rotate(10deg);}' +
-    '22%{transform:translate(-6px,-4px) rotate(-42deg);}' +
-    '33%{transform:translate(-10px,2px) rotate(-86deg);}' +
-    '43%{transform:translate(-2px,-2px) rotate(-68deg);}' +
-    '52%{transform:translate(-12px,1px) rotate(-98deg);}' +
-    '61%{transform:translate(-2px,-2px) rotate(-70deg);}' +
-    '70%{transform:translate(-12px,1px) rotate(-96deg);}' +
-    '84%{transform:translate(-3px,-7px) rotate(-30deg);}' +
-    '93%{transform:translate(0,-2px) rotate(8deg);}' +
-    '100%{transform:translate(0,0) rotate(0deg);}}';
+  fxStyle.textContent = '#catWrap.cat-sleep{filter:saturate(.55) brightness(.88);transition:filter 1.2s;}';
   document.head.appendChild(fxStyle);
+
+  function postAction(action) {
+    try {
+      var f = document.getElementById('catFrame');
+      if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'action', action: action }, '*');
+    } catch (e) {}
+  }
 
   var lastActivity = Date.now();
   var sleeping = false, sleepZzz = null;
@@ -179,6 +171,7 @@
     var w = document.getElementById('catWrap');
     if (w) w.classList.remove('cat-sleep');
     clearInterval(sleepZzz); sleepZzz = null;
+    postAction('wake');
     say('…?!', 1500);
   }
   function enterSleep() {
@@ -186,22 +179,17 @@
     sleeping = true;
     var w = document.getElementById('catWrap');
     if (w) w.classList.add('cat-sleep');
+    postAction('sleep');
     say('…zzZ', 2600);
     sleepZzz = setInterval(function () { if (sleeping) say('…zzZ', 2600); }, 4000);
   }
   setInterval(function () {
     if (!catHidden && !sleeping && Date.now() - lastActivity > 45000) enterSleep();
   }, 5000);
-  function roll() {
-    var w = document.getElementById('catWrap');
-    if (!w || w.classList.contains('cat-rolling')) return;
-    w.classList.add('cat-rolling');
-    setTimeout(function () { w.classList.remove('cat-rolling'); }, 2050);
-  }
 
   function catInteract(kind) {
     lastActivity = Date.now();
-    if (kind === 'dbl') { wake(); say('小鱼干! 🐟 打滚谢恩!', 2600); hearts(3); roll(); }
+    if (kind === 'dbl') { wake(); say('小鱼干! 🐟 打滚谢恩!', 2600); hearts(3); postAction('roll'); }
     else { wake(); say(MEOWS[Math.floor(Math.random() * MEOWS.length)]); hearts(1); }
   }
   function hearts(n) {
