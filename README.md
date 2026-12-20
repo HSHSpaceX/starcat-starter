@@ -6,6 +6,8 @@
 
 本站实例：[hsh-personal-blog.pages.dev](https://hsh-personal-blog.pages.dev)（右下角那只就是）。
 
+**在线演示（不用 clone，点开就能玩）：[hshspacex.github.io/starcat-starter](https://hshspacex.github.io/starcat-starter/)**
+
 ## 3 分钟接入
 
 1. **拷贝两个目录**：把本仓库的 `js/` 和 `vendor/` 原样拷进你的网站根目录（两者必须同级，cat.js 按相对路径找 `vendor/l2dwidget/runner.html`）。
