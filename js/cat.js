@@ -60,10 +60,55 @@
   var DEBUGQ = /catdebug=1/.test(location.search) ? '&debug=1' : '';
   function runnerUrl(model) { return RUNNER + encodeURIComponent(model) + DEBUGQ + '&t=' + Date.now(); }
 
+  /* —— 加载加速：cat.js 一执行就并行预热运行库与首只猫的 moc/贴图/动作（不阻塞 iframe 启动链），
+        首次渲染完成后再空闲预取其余品种（每只间隔约 0.9s），切换几乎秒切。 —— */
+  var BASE = 'vendor/l2dwidget/';
+  var WARM = {};
+  function warmFetch(url) {
+    if (!url || WARM[url]) return;
+    WARM[url] = 1;
+    try { fetch(url).catch(function () {}); } catch (e) {}
+  }
+  function warmModel(modelPath) {
+    var jurl = BASE + 'model/' + modelPath;
+    if (WARM[jurl]) return;
+    WARM[jurl] = 1;
+    try {
+      fetch(jurl).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        var i = modelPath.lastIndexOf('/');
+        var dir = BASE + 'model/' + (i < 0 ? '' : modelPath.slice(0, i + 1));
+        warmFetch(dir + j.model);
+        var tex = j.textures || [];
+        for (var t = 0; t < tex.length; t++) warmFetch(dir + tex[t]);
+        if (j.pose) warmFetch(dir + j.pose);
+        var ms = (j.motions && j.motions.idle) || [];
+        for (var k = 0; k < ms.length; k++) if (ms[k] && ms[k].file) warmFetch(dir + ms[k].file);
+      }).catch(function () { WARM[jurl] = 0; });
+    } catch (e) {}
+  }
+  function warmRuntime() {
+    warmFetch(BASE + 'lib/L2Dwidget.min.js');
+    warmFetch(BASE + 'lib/L2Dwidget.0.min.js');
+  }
+  function prefetchOthers() {
+    if (catHidden) return;
+    try {
+      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+    } catch (e) {}
+    for (var k = 1; k < MODELS.length; k++) {
+      (function (mi, delay) {
+        setTimeout(function () { if (!catHidden) warmModel(MODELS[mi].model); }, delay);
+      })((idx + k) % MODELS.length, k * 900);
+    }
+  }
+  if (!catHidden || DEBUGQ) { warmRuntime(); warmModel(MODELS[idx].model); }
+
   function switchCat() {
     idx = (idx + 1) % MODELS.length;
     lastActivity = Date.now();
     try { localStorage.setItem('catIdx', String(idx)); } catch (e) {}
+    warmModel(MODELS[idx].model);
     var frame = document.getElementById('catFrame');
     if (frame) frame.src = runnerUrl(MODELS[idx].model);
     btn.textContent = '🐾 ' + MODELS[idx].name;
@@ -284,6 +329,8 @@
   }, { passive: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
+  /* 首屏渲染后空闲时预取其余品种（黑猫/白猫/三花…），之后切猫几乎不用等 */
+  setTimeout(prefetchOthers, 2800);
   /* 自愈升级：wrap 被移除立即重挂；被设为 display:none 强制恢复显示。 */
   setInterval(function () {
     if (catHidden) return;
