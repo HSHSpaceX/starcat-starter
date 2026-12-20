@@ -42,8 +42,25 @@ vendor/l2dwidget/runner.html # iframe 引导页（拉起 widget 实例）
 vendor/l2dwidget/lib/        # L2Dwidget 3.1.4（Cubism 2 运行时）
 vendor/l2dwidget/model/hijiki/  # 黑猫
 vendor/l2dwidget/model/tororo/  # 白猫
+cats.html                    # 六种猫咪品种图鉴页
+cats/                        # 图鉴插画（静态品种概念稿）
 index.html                   # demo 页
 ```
+
+## 品种图鉴
+
+仓库另附一页 [品种图鉴](cats.html)，收录六种常见猫咪品种的插画（延续看板猫的柔和画风）：
+
+| 文件 | 品种 | 特征 |
+|---|---|---|
+| `cats/calico.jpg` | 三花猫 Calico | 白底黑橘斑块，常为异瞳，多为母猫 |
+| `cats/orange-tabby.jpg` | 橘猫 Orange Tabby | 橘色虎斑，额头 M 形纹，性格黏人 |
+| `cats/siamese.jpg` | 暹罗猫 Siamese | 重点色短毛，蓝宝石蓝眼 |
+| `cats/british-shorthair.jpg` | 英短蓝猫 British Shorthair | 蓝灰短毛，圆脸铜眼，敦实沉稳 |
+| `cats/ragdoll.jpg` | 布偶猫 Ragdoll | 长毛重点色，蓝眼，体态松软 |
+| `cats/li-hua.jpg` | 狸花猫 Li Hua | 本土棕褐虎斑，条纹清晰，机敏健壮 |
+
+> 这些是**静态品种概念插画**，用于外观参考，并非可动的 Live2D 模型；页面右下角的看板猫仍由 `vendor/` 下的 hijiki / tororo 模型驱动。
 
 ## 自定义
 
