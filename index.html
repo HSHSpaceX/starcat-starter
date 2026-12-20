@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star cat · 浮动看板猫 demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; color: #3a3a3a; background: linear-gradient(180deg, #fdfbf7, #f3ede3); min-height: 100vh; }
+    main { max-width: 640px; margin: 0 auto; padding: 48px 24px 120px; }
+    h1 { letter-spacing: -0.02em; }
+    a { color: #7a5c3e; }
+    .card { background: rgba(255,255,255,.7); border: 1px solid #e7ddcf; border-radius: 16px; padding: 18px 20px; margin: 18px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🐱 Star cat demo</h1>
+    <p>右下角应该有一只 Live2D 看板猫。试试：</p>
+    <div class="card">
+      <ul>
+        <li>移动鼠标 —— 猫的眼神会跟着你</li>
+        <li>悬停猫 —— 左侧出现「🐾」按钮，点一下换黑猫/白猫</li>
+        <li>单击猫 —— 喵 + 爱心；双击 —— 小鱼干 + 打滚</li>
+        <li>放着 45 秒不动 —— 它会睡着</li>
+        <li>悬停页面里的 <a href="https://example.com">链接</a> —— 它会说台词</li>
+        <li>猫右上角 × —— 关闭；右下角 🐾 —— 重开（刷新仍记得）</li>
+      </ul>
+    </div>
+    <p>这个 demo 页只加了两个文件目录（<code>js/</code> + <code>vendor/</code>）和一行脚本：</p>
+    <div class="card"><code>&lt;script src="js/cat.js?v=1" defer&gt;&lt;/script&gt;</code></div>
+    <p>接入步骤见 <a href="README.md">README.md</a>。</p>
+  </main>
+  <script src="js/cat.js?v=1" defer></script>
+</body>
+</html>
