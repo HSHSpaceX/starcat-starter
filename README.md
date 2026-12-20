@@ -77,8 +77,8 @@ var MODELS = [
 
 ## 模型出处与许可
 
-- **L2Dwidget**（widget 运行时）：[xiazeyu/live2d-widget](https://github.com/xiazeyu/live2d-widget)，MIT。
-- **hijiki / tororo 模型**：来自 [xiazeyu/live2d-widget-models](https://github.com/xiazeyu/live2d-widget-models) 等公开 Live2D 示例模型集，模型版权归各自创作者所有。个人博客、学习用途一般没问题；**商用请先向模型作者/上游确认授权**，或在接入前换成已获授权的模型（[Live2D 官方示例](https://www.live2d.com/zh-cn/download/sample-data/) 有可自由使用的 demo 模型）。
+- **L2Dwidget**（widget 运行时）：xiazeyu 的 live2d-widget 项目 3.1.4 版（MIT），本仓库已内置，无需另行下载。
+- **hijiki / tororo 模型**：来自 [xiazeyu/live2d-widget-models](https://github.com/xiazeyu/live2d-widget-models) 等公开 Live2D 示例模型集，模型版权归各自创作者所有。个人博客、学习用途一般没问题；**商用请先向模型作者/上游确认授权**，或在接入前换成已获授权的模型（Live2D 官网提供的示例模型集里有可自由使用的 demo 模型）。
 - 本仓库其余代码（cat.js、runner、README）：MIT。
 
 ## 常见问题
