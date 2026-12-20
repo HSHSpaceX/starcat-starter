@@ -1,6 +1,6 @@
 # Star cat · 浮动看板猫 starter
 
-给你的静态网站加一只**会看着你的 Live2D 看板猫**：黑猫/白猫可切换、眼神跟随鼠标、单击喵+爱心、双击小鱼干+打滚、闲置会睡觉、悬停链接说台词、可关闭可重开。手机触屏完整可用。
+给你的静态网站加一只**会看着你的 Live2D 看板猫**：8 种猫咪品种可切换（黑猫 / 白猫 / 三花 / 橘猫 / 暹罗 / 英短蓝猫 / 布偶 / 狸花）、眼神跟随鼠标、单击喵+爱心、双击小鱼干+打滚、闲置会睡觉、悬停链接说台词、可关闭可重开。手机触屏完整可用。
 
 ![demo](https://img.shields.io/badge/依赖-零构建-orange) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
@@ -26,7 +26,7 @@
 | 交互 | 行为 |
 |---|---|
 | 移动鼠标 | 猫的眼神跟随（方向投影算法，无死区） |
-| 悬停猫 | 猫左侧浮现「🐾 黑猫/白猫」按钮，点击切换，选择记在 localStorage 跨页保持 |
+| 悬停猫 | 猫左侧浮现「🐾 品种名」按钮，点击切换（8 种猫循环），选择记在 localStorage 跨页保持 |
 | 单击猫 | 喵 + 飘爱心 |
 | 双击猫 | 小鱼干 + 360° 打滚 |
 | 45 秒无操作 | 睡觉（变暗 + zzZ），动一下就醒 |
@@ -40,27 +40,38 @@
 js/cat.js                    # 全部逻辑（14KB，零依赖）
 vendor/l2dwidget/runner.html # iframe 引导页（拉起 widget 实例）
 vendor/l2dwidget/lib/        # L2Dwidget 3.1.4（Cubism 2 运行时）
-vendor/l2dwidget/model/hijiki/  # 黑猫
-vendor/l2dwidget/model/tororo/  # 白猫
-cats.html                    # 六种猫咪品种图鉴页
-cats/                        # 图鉴插画（静态品种概念稿）
+vendor/l2dwidget/model/hijiki/   # 黑猫（原版）
+vendor/l2dwidget/model/tororo/   # 白猫（原版）
+vendor/l2dwidget/model/calico/   # 三花（新增品种）
+vendor/l2dwidget/model/orange/   # 橘猫（新增品种）
+vendor/l2dwidget/model/siamese/  # 暹罗（新增品种）
+vendor/l2dwidget/model/british/  # 英短蓝猫（新增品种）
+vendor/l2dwidget/model/ragdoll/  # 布偶（新增品种）
+vendor/l2dwidget/model/lihua/    # 狸花（新增品种）
+preview/                     # 各品种运行时截图（由 L2Dwidget 实际渲染得到）
 index.html                   # demo 页
 ```
 
-## 品种图鉴
+## 品种模型（Live2D，可动）
 
-仓库另附一页 [品种图鉴](cats.html)，收录六种常见猫咪品种的插画（延续看板猫的柔和画风）：
+在原有 hijiki（黑猫）/ tororo（白猫）之外，新增 6 个**可动的 Live2D Cubism 2 品种模型**：与看板猫共用同一套骨骼网格（`.moc`）与动作（`mtn/`），每个品种拥有独立绘制的 2048 贴图 `texture_00.png`、模型描述 `xxx.model.json` 与 `xxx.pose.json`。放入页面后与黑猫白猫完全一致：会呼吸、眨眼、眼神跟随鼠标，单击/双击/睡觉等互动全部生效，可用「🐾」按钮循环切换。
 
-| 文件 | 品种 | 特征 |
+| 目录 | 品种 | 特征 |
 |---|---|---|
-| `cats/calico.jpg` | 三花猫 Calico | 白底黑橘斑块，常为异瞳，多为母猫 |
-| `cats/orange-tabby.jpg` | 橘猫 Orange Tabby | 橘色虎斑，额头 M 形纹，性格黏人 |
-| `cats/siamese.jpg` | 暹罗猫 Siamese | 重点色短毛，蓝宝石蓝眼 |
-| `cats/british-shorthair.jpg` | 英短蓝猫 British Shorthair | 蓝灰短毛，圆脸铜眼，敦实沉稳 |
-| `cats/ragdoll.jpg` | 布偶猫 Ragdoll | 长毛重点色，蓝眼，体态松软 |
-| `cats/li-hua.jpg` | 狸花猫 Li Hua | 本土棕褐虎斑，条纹清晰，机敏健壮 |
+| `model/calico/` | 三花猫 Calico | 白底橘/黑斑块，左眼蓝、右眼琥珀异瞳，尾巴橘黑相间 |
+| `model/orange/` | 橘猫 Orange Tabby | 暖橘虎斑，额头 M 纹 + 胸腹/四肢/尾巴环纹，奶油色嘴套与肚皮，琥珀金眼 |
+| `model/siamese/` | 暹罗猫 Siamese | 奶油色身体 + 深棕重点色（面罩、耳、四肢、尾巴），宝石蓝眼 |
+| `model/british/` | 英短蓝猫 British Shorthair | 均匀蓝灰短毛、圆脸，铜橙色眼睛，浅色嘴套 |
+| `model/ragdoll/` | 布偶猫 Ragdoll | 奶白长毛、浅棕面罩与手套/尾巴、蓝眼、耳内白簇毛 |
+| `model/lihua/` | 狸花猫 Li Hua | 棕褐底深色鱼骨虎斑（额头 M、颊纹、胸带、腿环、尾环），黄绿眼、砖红鼻 |
 
-> 这些是**静态品种概念插画**，用于外观参考，并非可动的 Live2D 模型；页面右下角的看板猫仍由 `vendor/` 下的 hijiki / tororo 模型驱动。
+| 三花 | 橘猫 | 暹罗 |
+|---|---|---|
+| ![三花](preview/calico.jpg) | ![橘猫](preview/orange.jpg) | ![暹罗](preview/siamese.jpg) |
+| **英短蓝猫** | **布偶** | **狸花** |
+| ![英短蓝猫](preview/british.jpg) | ![布偶](preview/ragdoll.jpg) | ![狸花](preview/lihua.jpg) |
+
+> 预览图均为 L2Dwidget 3.1.4 实际运行时的页面截图。新模型纹理由原模型贴图重绘而来（保留原画师的明暗与笔触），模型骨架与动作沿用原版——因此视觉上与原版看板猫是同一只猫的不同品种配色，而不是重新绑定的新骨架。
 
 ## 自定义
 
@@ -70,17 +81,23 @@ index.html                   # demo 页
 var MODELS = [
   { name: '黑猫', model: 'hijiki/hijiki.model.json' },
   { name: '白猫', model: 'tororo/tororo.model.json' },
+  { name: '三花', model: 'calico/calico.model.json' },
+  { name: '橘猫', model: 'orange/orange.model.json' },
+  { name: '暹罗', model: 'siamese/siamese.model.json' },
+  { name: '英短蓝猫', model: 'british/british.model.json' },
+  { name: '布偶', model: 'ragdoll/ragdoll.model.json' },
+  { name: '狸花', model: 'lihua/lihua.model.json' },
 ];
 ```
 
-`model` 是相对 `vendor/l2dwidget/model/` 的路径。任何 **Cubism 2** 模型（`.moc` + `.model3.json` 引用的 pose/texture/motion 结构）放进 `model/你的目录/` 后加一行即可。给猫改名/改介绍语——打开 `js/cat.js`，改第 18-19 行：
+`model` 是相对 `vendor/l2dwidget/model/` 的路径。任何 **Cubism 2** 模型（`.moc` + `.model.json` 引用的 pose/texture/motion 结构）放进 `model/你的目录/` 后加一行即可。给猫改名/改介绍语——打开 `js/cat.js`，改第 18-19 行：
 
 ```js
 var NAME = 'Star cat';                        // 猫的名字
 var INTRO = '一只幻想居住在SpaceX的喵';        // 介绍语（悬停/无障碍标签用）
 ```
 
-按钮上显示的黑猫/白猫字样在更上面的 `MODELS` 数组的 `name` 字段，一并可改。
+按钮上显示的品种名（黑猫/白猫/三花/橘猫/暹罗/英短蓝猫/布偶/狸花）在更上面的 `MODELS` 数组的 `name` 字段，一并可改。
 
 **消息通知**——cat.js 预留了钩子位（搜「消息通知钩子」），轮询你自己的未读数接口，有未读时在猫上方弹气泡即可。
 
@@ -121,6 +138,8 @@ var INTRO = '一只幻想居住在SpaceX的喵';        // 介绍语（悬停/�
 - `live2d-widget-model-tororo`（白猫）
 
 > 二者其实是**同一基础模型的两种配色**（部件结构完全一致，仅毛色与瞳色不同）。
+
+> 新增的 6 个品种模型（`calico/` `orange/` `siamese/` `british/` `ragdoll/` `lihua/`）是在 tororo 贴图基础上重绘的衍生配色，骨架 `.moc`、动作 `.mtn` 与 pose 均沿用原模型，**同样受 GPL-2.0 约束**，再分发时请一并遵守上述要求。
 
 **关键点：这两个 npm 包声明的许可证是 GPL-2.0**（`author` 字段为空，合集仓库未逐个标注原始画师）。这意味着：
 

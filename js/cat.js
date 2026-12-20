@@ -1,4 +1,4 @@
-/* Star cat · 浮动看板猫 starter（L2Dwidget 3.1.4 / Cubism 2 + hijiki/tororo）
+/* Star cat · 浮动看板猫 starter（L2Dwidget 3.1.4 / Cubism 2 + hijiki/tororo + 6 个品种模型）
    用法：把本目录的 js/ 与 vendor/ 拷进你的网站根目录，然后在每个页面 </body> 前加：
    <script src="js/cat.js?v=1" defer></script>
    目录约定：cat.js 通过相对路径 vendor/l2dwidget/runner.html 拉起猫，两目录必须同级。
@@ -8,6 +8,12 @@
   var MODELS = [
     { name: '黑猫', model: 'hijiki/hijiki.model.json' },
     { name: '白猫', model: 'tororo/tororo.model.json' },
+    { name: '三花', model: 'calico/calico.model.json' },
+    { name: '橘猫', model: 'orange/orange.model.json' },
+    { name: '暹罗', model: 'siamese/siamese.model.json' },
+    { name: '英短蓝猫', model: 'british/british.model.json' },
+    { name: '布偶', model: 'ragdoll/ragdoll.model.json' },
+    { name: '狸花', model: 'lihua/lihua.model.json' },
   ];
   var idx = 0, btn = null, wrap = null, bubble = null, sayTimer = null;
   /* 换猫选择持久化：跨页面保持上次选的猫。 */
