@@ -166,6 +166,25 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
     else if (d.action === 'sleep') startAction('sleep');
     else if (d.action === 'wake') act.state = 'idle';
   });
+
+  var s = document.createElement('script');
+  s.src = 'lib/L2Dwidget.min.js';
+  s.onload = function () {
+    if (!window.L2Dwidget) return;
+    try {
+      window.L2Dwidget.init({
+        pluginRootPath: './',
+        pluginJsPath: 'lib/',
+        pluginModelPath: 'model/',
+        model: { jsonPath: 'model/' + m },
+        display: { position: 'right', width: 150, height: 300, hOffset: 0, vOffset: 0 },
+        mobile: { show: true, scale: 1 },
+        log: false,
+      });
+    } catch (e) {}
+  };
+  document.head.appendChild(s);
+})();
 </script>
 </body>
 </html>
