@@ -12,7 +12,6 @@
     { name: '橘猫', model: 'orange/orange.model.json' },
     { name: '暹罗', model: 'siamese/siamese.model.json' },
     { name: '英短蓝猫', model: 'british/british.model.json' },
-    { name: '布偶', model: 'ragdoll/ragdoll.model.json' },
     { name: '狸花', model: 'lihua/lihua.model.json' },
   ];
   var idx = 0, btn = null, wrap = null, bubble = null, sayTimer = null;
@@ -26,6 +25,26 @@
   var touch = 'ontouchstart' in window;
   var catHidden = false;
   try { catHidden = localStorage.getItem('catHidden') === '1'; } catch (e) {}
+  /* sessionStorage 会话持久化：页面卸载前保存猫状态（模型索引+隐藏），新页面加载时恢复，
+     让同一会话内跨页面切换时猫保持上次状态，如同「加载一次」。 */
+  var SESS_KEY = 'catSessionState';
+  function saveCatState() {
+    try { sessionStorage.setItem(SESS_KEY, JSON.stringify({ idx: idx, hidden: !!catHidden, ts: Date.now() })); } catch (e) {}
+  }
+  function restoreCatState() {
+    try {
+      var s = sessionStorage.getItem(SESS_KEY);
+      if (s) {
+        var o = JSON.parse(s);
+        if (typeof o.idx === 'number' && o.idx >= 0 && o.idx < MODELS.length) idx = o.idx;
+        if (typeof o.hidden === 'boolean') catHidden = o.hidden;
+      }
+    } catch (e) {}
+  }
+  restoreCatState();
+  /* 页面卸载前保存猫状态（含 bfcache 恢复场景）。 */
+  window.addEventListener('pagehide', saveCatState);
+  window.addEventListener('beforeunload', saveCatState);
   function setCatHidden(v) {
     catHidden = v;
     try { if (v) localStorage.setItem('catHidden', '1'); else localStorage.removeItem('catHidden'); } catch (e) {}
@@ -189,7 +208,7 @@
 
   function catInteract(kind) {
     lastActivity = Date.now();
-    if (kind === 'dbl') { wake(); say('小鱼干! 🐟 打滚谢恩!', 2600); hearts(3); postAction('roll'); }
+    if (kind === 'dbl') { wake(); say('小鱼干! 🐟 谢谢喵!', 2600); hearts(3); postAction('roll'); }
     else { wake(); say(MEOWS[Math.floor(Math.random() * MEOWS.length)]); hearts(1); }
   }
   function hearts(n) {
