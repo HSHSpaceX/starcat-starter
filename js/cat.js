@@ -94,12 +94,12 @@
     if (catHidden) return;
     try {
       var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+      if (c && (c.saveData || (c.effectiveType && c.effectiveType !== '4g'))) return;
     } catch (e) {}
     for (var k = 1; k < MODELS.length; k++) {
       (function (mi, delay) {
         setTimeout(function () { if (!catHidden) warmModel(MODELS[mi].model); }, delay);
-      })((idx + k) % MODELS.length, k * 900);
+      })((idx + k) % MODELS.length, k * 1500);
     }
   }
   if (!catHidden || DEBUGQ) { warmRuntime(); warmModel(MODELS[idx].model); }
@@ -189,7 +189,7 @@
 
   function catInteract(kind) {
     lastActivity = Date.now();
-    if (kind === 'dbl') { wake(); say('小鱼干! 🐟 谢谢你喵~', 2600); hearts(3); postAction('wave'); }
+    if (kind === 'dbl') { wake(); say('小鱼干! 🐟 打滚谢恩!', 2600); hearts(3); postAction('roll'); }
     else { wake(); say(MEOWS[Math.floor(Math.random() * MEOWS.length)]); hearts(1); }
   }
   function hearts(n) {
@@ -317,8 +317,9 @@
   }, { passive: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
-  /* 首屏渲染后空闲时预取其余品种（黑猫/白猫/三花…），之后切猫几乎不用等 */
-  setTimeout(prefetchOthers, 2800);
+  /* 浏览器空闲时再预取其余品种，避免与首屏/首只猫抢带宽（Safari 无 connection API，靠 idle 兜底） */
+  if ('requestIdleCallback' in window) requestIdleCallback(function () { prefetchOthers(); }, { timeout: 10000 });
+  else setTimeout(prefetchOthers, 6000);
   /* 自愈升级：wrap 被移除立即重挂；被设为 display:none 强制恢复显示。 */
   setInterval(function () {
     if (catHidden) return;
