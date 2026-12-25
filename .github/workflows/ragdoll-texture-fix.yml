@@ -19,12 +19,7 @@ jobs:
           curl -fsSL --retry 3 -o vendor/l2dwidget/model/ragdoll/moc/ragdoll.2048/texture_00.webp "https://aka.doubaocdn.com/s/RpUwUbRIB4"
           curl -fsSL --retry 3 -o preview/ragdoll.jpg "https://aka.doubaocdn.com/s/KLLmVReUuB"
           ls -l vendor/l2dwidget/model/ragdoll/moc/ragdoll.2048/texture_00.webp preview/ragdoll.jpg
-          python3 - <<'PY'
-          from PIL import Image
-          im = Image.open('vendor/l2dwidget/model/ragdoll/moc/ragdoll.2048/texture_00.webp')
-          print('texture', im.format, im.size, im.mode)
-          pr = Image.open('preview/ragdoll.jpg'); print('preview', pr.format, pr.size)
-          PY
+          file vendor/l2dwidget/model/ragdoll/moc/ragdoll.2048/texture_00.webp preview/ragdoll.jpg
       - name: Commit and push to main
         run: |
           set -euo pipefail
