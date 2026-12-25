@@ -12,6 +12,7 @@
     { name: '橘猫', model: 'orange/orange.model.json' },
     { name: '暹罗', model: 'siamese/siamese.model.json' },
     { name: '英短蓝猫', model: 'british/british.model.json' },
+    { name: '布偶', model: 'ragdoll/ragdoll.model.json' },
     { name: '狸花', model: 'lihua/lihua.model.json' },
   ];
   var idx = 0, btn = null, wrap = null, bubble = null, sayTimer = null;
