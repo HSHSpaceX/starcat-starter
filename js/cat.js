@@ -13,6 +13,7 @@
     { name: '暹罗', model: 'siamese/siamese.model.json' },
     { name: '英短蓝猫', model: 'british/british.model.json' },
     { name: '狸花', model: 'lihua/lihua.model.json' },
+    { name: '布偶猫', model: 'ragdoll/ragdoll.model.json' },
   ];
   var idx = 0, btn = null, wrap = null, bubble = null, sayTimer = null;
   /* 换猫选择持久化：跨页面保持上次选的猫。 */
